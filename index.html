@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Pimpy P Golf"/>
+<meta name="theme-color" content="#085041"/>
+<title>Pimpy P's Weekly Tee Times</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f0;min-height:100vh;padding:0 0 60px;}
+input,button,a{font-family:inherit;}
+input{-webkit-appearance:none;border-radius:8px;}
+button{cursor:pointer;}
+.wrap{max-width:460px;margin:0 auto;padding:16px 16px 0;}
+.header{background:linear-gradient(135deg,#063d30 0%,#1a8f62 60%,#3dc48a 100%);border-radius:14px;padding:18px 18px 14px;margin-bottom:12px;position:relative;overflow:hidden;}
+.header-circle{position:absolute;top:-40px;right:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,0.07);}
+.header-inner{display:flex;align-items:center;justify-content:space-between;position:relative;}
+.header-title{font-size:19px;font-weight:700;color:#fff;letter-spacing:-0.3px;}
+.header-sub{font-size:12px;color:rgba(255,255,255,0.75);margin-top:2px;}
+.share-btn{background:rgba(255,255,255,0.18);border:none;border-radius:99px;padding:7px 14px;color:#fff;font-size:13px;font-weight:500;}
+.card{background:#fff;border:0.5px solid rgba(0,0,0,0.11);border-radius:14px;margin-bottom:12px;overflow:hidden;}
+.inp{width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(0,0,0,0.18);font-size:15px;background:#fff;color:#1a1a1a;outline:none;}
+.btn-green{background:#1D9E75;color:#fff;border:none;border-radius:8px;padding:11px 0;font-size:15px;font-weight:600;width:100%;}
+.btn-red{background:#E24B4A;color:#fff;border:none;border-radius:8px;padding:11px 0;font-size:15px;font-weight:600;width:100%;}
+.btn-outline{background:transparent;color:#1a1a1a;border:1px solid rgba(0,0,0,0.18);border-radius:8px;padding:11px 0;font-size:15px;width:100%;}
+.btn-row{display:flex;gap:8px;}
+.countdown-bar{background:linear-gradient(90deg,#063d30,#0F6E56);border-radius:14px;padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.cd-badge{background:rgba(255,255,255,0.15);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:600;color:#fff;}
+.who-card{background:#fff;border:0.5px solid rgba(0,0,0,0.11);border-radius:14px;padding:12px 16px;margin-bottom:12px;}
+.who-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.pill{display:flex;align-items:center;gap:5px;background:#f0f2f0;border-radius:99px;padding:4px 10px 4px 4px;border:0.5px solid rgba(0,0,0,0.11);font-size:13px;}
+.avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0;}
+.name-card{background:#fff;border:0.5px solid rgba(0,0,0,0.11);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+.name-row{display:flex;align-items:center;gap:10px;}
+.empty{text-align:center;padding:40px 16px;color:#6b6b6b;font-size:14px;}
+.label{font-size:13px;color:#6b6b6b;display:block;margin-bottom:4px;}
+.section-label{font-size:12px;color:#6b6b6b;text-transform:uppercase;letter-spacing:0.05em;}
+.reminder-bar{padding:12px 16px;background:#FAEEDA;border-top:0.5px solid rgba(0,0,0,0.08);}
+.sms-btn{display:block;text-align:center;padding:9px 0;border-radius:8px;background:#BA7517;color:#fff;font-size:14px;font-weight:500;text-decoration:none;margin-top:6px;}
+.sms-btn-soft{display:block;text-align:center;padding:7px 0;border-radius:8px;border:1px solid rgba(0,0,0,0.15);color:#6b6b6b;font-size:13px;text-decoration:none;}
+.response-row{display:flex;align-items:center;gap:8px;padding-bottom:7px;border-bottom:0.5px solid rgba(0,0,0,0.08);}
+.badge-in{background:#E1F5EE;color:#0F6E56;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:500;}
+.badge-out{background:#FCEBEB;color:#A32D2D;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:500;}
+.full-badge{background:#A32D2D;color:#fff;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:500;}
+.count-badge{color:#fff;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:500;}
+.add-btn{width:100%;padding:13px 0;border-radius:14px;border:1.5px dashed #9FE1CB;background:#E1F5EE;color:#0F6E56;font-size:15px;font-weight:500;margin-bottom:12px;}
+.admin-link{background:none;border:none;font-size:12px;color:#aaa;padding:0;float:right;margin-top:6px;}
+.pulse{animation:pulse 0.35s ease;}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(0.95)}100%{transform:scale(1)}}
+.welcome{text-align:center;padding:60px 24px 0;}
+.welcome-btn{background:linear-gradient(135deg,#085041,#1D9E75);border:none;border-radius:99px;padding:15px 40px;color:#fff;font-size:16px;font-weight:700;box-shadow:0 4px 20px rgba(8,80,65,0.35);width:100%;max-width:280px;}
+.share-msg{text-align:center;font-size:13px;color:#0F6E56;margin-bottom:8px;}
+.phonebook{background:#f0f2f0;border-radius:14px;padding:12px 16px;margin-bottom:12px;}
+.spinner{text-align:center;padding:60px 16px;font-size:14px;color:#6b6b6b;}
+.sync-bar{background:#E1F5EE;border-radius:8px;padding:6px 12px;margin-bottom:10px;font-size:12px;color:#0F6E56;text-align:center;}
+.error-bar{background:#FCEBEB;border-radius:8px;padding:6px 12px;margin-bottom:10px;font-size:12px;color:#A32D2D;text-align:center;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxgansFrkWDg307Kdk7Htbm0RPu8GDQNQIt9ErAXaC4mLdQWb14eyMQNuY6qecjXFFb/exec";
+const ADMIN_PIN  = "1978";
+
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const DATE_COLORS=[
+  {bg:"#E1F5EE",border:"#9FE1CB",header:"#085041",sub:"#0F6E56",badge:"#085041"},
+  {bg:"#E6F1FB",border:"#B5D4F4",header:"#042C53",sub:"#185FA5",badge:"#185FA5"},
+  {bg:"#FAEEDA",border:"#FAC775",header:"#412402",sub:"#854F0B",badge:"#BA7517"},
+  {bg:"#FBEAF0",border:"#F4C0D1",header:"#4B1528",sub:"#993556",badge:"#993556"},
+  {bg:"#EEEDFE",border:"#CECBF6",header:"#26215C",sub:"#534AB7",badge:"#534AB7"},
+  {bg:"#EAF3DE",border:"#C0DD97",header:"#173404",sub:"#3B6D11",badge:"#3B6D11"},
+];
+const AVATAR_COLORS=[
+  ["#E1F5EE","#0F6E56"],["#E6F1FB","#185FA5"],["#FAEEDA","#854F0B"],
+  ["#FBEAF0","#993556"],["#EEEDFE","#534AB7"],["#EAF3DE","#3B6D11"],
+  ["#FCEBEB","#A32D2D"],["#F1EFE8","#5F5E5A"],
+];
+
+function gc(i){return DATE_COLORS[((i??0)%DATE_COLORS.length+DATE_COLORS.length)%DATE_COLORS.length];}
+function avatarColor(n){let h=0;for(let i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%AVATAR_COLORS.length;return AVATAR_COLORS[Math.abs(h)%AVATAR_COLORS.length];}
+function fDate(d){if(!d)return"";const[y,m,day]=d.split("-");return`${MONTHS[parseInt(m)-1]} ${parseInt(day)}, ${y}`;}
+function fTime(t){if(!t)return"";const[h,m]=t.split(":");const hr=parseInt(h);return`${hr%12===0?12:hr%12}:${m} ${hr>=12?"PM":"AM"}`;}
+function fDay(d){if(!d)return"";const[y,m,day]=d.split("-");return DAYS[new Date(parseInt(y),parseInt(m)-1,parseInt(day)).getDay()];}
+function cdText(ds,ts){
+  if(!ds||!ts)return null;
+  const diff=new Date(`${ds}T${ts}:00`)-new Date();if(diff<=0)return null;
+  const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000);
+  return d>0?`${d}d ${h}h away`:h>0?`${h}h ${m}m away`:`${m}m away`;
+}
+function isReminderNight(ds){const now=new Date(),db=new Date(ds+"T00:00:00");db.setDate(db.getDate()-1);return now.toDateString()===db.toDateString()&&now.getHours()>=20;}
+function smsLink(nums,msg){return`sms:${nums.join(",")}?body=${encodeURIComponent(msg)}`;}
+function lsGet(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+function lsSave(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function colorMap(tts){const dates=[...new Set(tts.map(t=>t.date))].sort(),m={};dates.forEach((d,i)=>m[d]=i);return m;}
+
+// ── Database via Google Apps Script ───────────────────
+async function dbRead(){
+  const url = SCRIPT_URL + "?t=" + Date.now();
+  const r = await fetch(url, {method:"GET", redirect:"follow", mode:"cors"});
+  if(!r.ok) throw new Error("Read failed "+r.status);
+  const data = await r.json();
+  return {teeTimes: data.teeTimes||[], phoneBook: data.phoneBook||{}};
+}
+
+async function dbWrite(data){
+  const formData = new FormData();
+  formData.append("data", JSON.stringify(data));
+  await fetch(SCRIPT_URL, {
+    method:"POST",
+    redirect:"follow",
+    mode:"cors",
+    body: JSON.stringify(data)
+  });
+}
+
+// ── State ─────────────────────────────────────────────
+let state={
+  view:"player", loading:true, syncing:false, error:"",
+  teeTimes:[], phoneBook:{},
+  welcomed:!!lsGet("golf:w"),
+  name:lsGet("golf:name")||"",
+  phone:"", phonePrompt:false,
+  pinInput:"", pinError:false,
+  showForm:false, draft:{course:"Guelph Lakes",date:"",time:""}, editId:null,
+  shareMsg:"",
+};
+
+function setState(patch){Object.assign(state,patch);render();}
+
+async function loadDB(){
+  try{
+    const data = await dbRead();
+    setState({loading:false, teeTimes:data.teeTimes, phoneBook:data.phoneBook, error:""});
+  }catch(e){
+    setState({loading:false, error:"Could not load data. Check your connection and try refreshing."});
+  }
+}
+
+async function writeDB(){
+  setState({syncing:true, error:""});
+  try{
+    await dbWrite({teeTimes:state.teeTimes, phoneBook:state.phoneBook});
+    setState({syncing:false});
+  }catch(e){
+    setState({syncing:false, error:"Could not save. Please try again."});
+  }
+}
+
+// ── DOM helpers ───────────────────────────────────────
+function el(tag,attrs,...children){
+  const e=document.createElement(tag);
+  if(attrs)Object.entries(attrs).forEach(([k,v])=>{
+    if(k==="style"&&typeof v==="object")Object.assign(e.style,v);
+    else if(k.startsWith("on"))e.addEventListener(k.slice(2).toLowerCase(),v);
+    else if(k==="class")e.className=v;
+    else e.setAttribute(k,v);
+  });
+  children.flat().forEach(c=>{if(c==null)return;e.appendChild(typeof c==="string"?document.createTextNode(c):c);});
+  return e;
+}
+function div(cls,style,...kids){
+  const d=document.createElement("div");
+  if(cls)d.className=cls;
+  if(style&&typeof style==="object")Object.assign(d.style,style);
+  kids.flat().forEach(c=>{if(c==null)return;d.appendChild(typeof c==="string"?document.createTextNode(c):c);});
+  return d;
+}
+function avatar(name,size=36){
+  const[bg,fg]=avatarColor(name);
+  return div("avatar",{width:size+"px",height:size+"px",background:bg,color:fg,fontSize:Math.floor(size*0.38)+"px"},name.charAt(0).toUpperCase());
+}
+
+// ── Components ────────────────────────────────────────
+function makeHeader(){
+  const d=div("header");
+  d.appendChild(div("header-circle"));
+  const inner=div("header-inner");
+  inner.appendChild(el("div",{style:{display:"flex",alignItems:"center",gap:"10px"}},
+    el("span",{style:{fontSize:"28px"}},"⛳"),
+    el("div",null,el("p",{class:"header-title"},"Pimpy P's Golf"),el("p",{class:"header-sub"},"Weekly Tee Times"))
+  ));
+  inner.appendChild(el("button",{class:"share-btn",onclick:doShare},"Share 🔗"));
+  d.appendChild(inner);return d;
+}
+
+function makeCountdown(){
+  const upcoming=state.teeTimes.filter(tt=>new Date(`${tt.date}T${tt.time}:00`)>new Date()).sort((a,b)=>new Date(`${a.date}T${a.time}:00`)-new Date(`${b.date}T${b.time}:00`))[0];
+  if(!upcoming)return null;
+  const cd=cdText(upcoming.date,upcoming.time);if(!cd)return null;
+  const bar=div("countdown-bar");
+  bar.appendChild(el("div",null,
+    el("p",{style:{fontSize:"11px",color:"rgba(255,255,255,0.7)",textTransform:"uppercase",letterSpacing:"0.06em"}},"Next tee time"),
+    el("p",{style:{fontSize:"14px",fontWeight:"500",color:"#fff",marginTop:"2px"}},`${fDay(upcoming.date)} · ${fTime(upcoming.time)}`)
+  ));
+  bar.appendChild(el("span",{class:"cd-badge"},`⏱ ${cd}`));
+  return bar;
+}
+
+function makeWhoIsIn(){
+  const allIn=[];
+  state.teeTimes.forEach(tt=>tt.responses.filter(r=>r.status==="in").forEach(r=>{
+    if(!allIn.find(x=>x.name.toLowerCase()===r.name.toLowerCase()))allIn.push(r);
+  }));
+  if(!allIn.length)return null;
+  const card=div("who-card");
+  card.appendChild(el("span",{class:"section-label"},"Who's in this week"));
+  const pills=div("who-pills");
+  allIn.forEach(r=>{
+    const pill=div("pill");
+    pill.appendChild(avatar(r.name,22));
+    pill.appendChild(el("span",{style:{fontWeight:r.name.toLowerCase()===state.name.trim().toLowerCase()?"700":"400"}},r.name));
+    pills.appendChild(pill);
+  });
+  card.appendChild(pills);return card;
+}
+
+function makeNameCard(){
+  const card=div("name-card");
+  const row=div("name-row");
+  const avEl=state.name.trim()?avatar(state.name,38):el("div",{style:{width:"38px",height:"38px",borderRadius:"50%",background:"#f0f2f0",display:"flex",alignItems:"center",justifyContent:"center",fontSize:"20px",flexShrink:"0"}},"👤");
+  row.appendChild(avEl);
+  const nameInp=el("input",{type:"text",placeholder:"Enter your name to sign up",value:state.name,style:{flex:"1",border:"none",outline:"none",fontSize:"15px",background:"transparent",color:"#1a1a1a"}});
+  nameInp.addEventListener("input",e=>{state.name=e.target.value;state.phonePrompt=false;});
+  nameInp.addEventListener("blur",()=>{
+    lsSave("golf:name",state.name);
+    const k=state.name.trim().toLowerCase();if(!k)return;
+    if(!state.phoneBook[k])setState({phonePrompt:true});
+    else setState({phone:state.phoneBook[k],phonePrompt:false});
+  });
+  row.appendChild(nameInp);
+  const known=state.phoneBook[state.name.trim().toLowerCase()];
+  if(known&&!state.phonePrompt)row.appendChild(el("span",{style:{fontSize:"11px",color:"#0F6E56",whiteSpace:"nowrap"}},"📱 saved"));
+  card.appendChild(row);
+  if(state.phonePrompt&&state.name.trim()){
+    const sep=div("",{borderTop:"0.5px solid rgba(0,0,0,0.09)",paddingTop:"10px",marginTop:"10px"});
+    sep.appendChild(el("p",{style:{fontSize:"13px",color:"#6b6b6b",marginBottom:"8px"}},`Hi ${state.name.trim()}! Save your number for reminders.`));
+    const prow=div("btn-row");
+    const pi=el("input",{type:"tel",placeholder:"e.g. 519-555-1234",value:state.phone,class:"inp",style:{flex:"1"}});
+    pi.addEventListener("input",e=>{state.phone=e.target.value;});
+    prow.appendChild(pi);
+    prow.appendChild(el("button",{class:"btn-green",style:{width:"auto",padding:"10px 14px",whiteSpace:"nowrap"},onclick:async()=>{
+      const k=state.name.trim().toLowerCase();if(!k||!state.phone.trim())return;
+      state.phoneBook={...state.phoneBook,[k]:state.phone.trim()};
+      setState({phonePrompt:false});
+      await writeDB();
+    }},"Save"));
+    sep.appendChild(prow);
+    sep.appendChild(el("button",{style:{background:"none",border:"none",fontSize:"12px",color:"#aaa",padding:"6px 0 0",display:"block"},onclick:()=>setState({phonePrompt:false})},"Skip for now"));
+    card.appendChild(sep);
+  }
+  return card;
+}
+
+function makeTeeTimeCard(tt,cm){
+  const c=gc(cm[tt.date]??0);
+  const inList=tt.responses.filter(r=>r.status==="in");
+  const isFull=inList.length>=4;
+  const myRes=state.name.trim()?tt.responses.find(r=>r.name.toLowerCase()===state.name.trim().toLowerCase()):null;
+  const inNums=inList.map(r=>state.phoneBook[r.name.toLowerCase()]).filter(Boolean);
+  const cd=cdText(tt.date,tt.time);
+  const isAdmin=state.view==="admin";
+  const card=div("card");
+
+  const hdr=div("",{background:c.bg,padding:"12px 14px",borderBottom:`0.5px solid ${c.border}`,display:"flex",alignItems:"center",justifyContent:"space-between"});
+  const hLeft=el("div",{style:{flex:"1",minWidth:"0"}},
+    el("p",{style:{fontSize:"15px",fontWeight:"600",color:c.header,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}},tt.course),
+    el("p",{style:{fontSize:"12px",color:c.sub,marginTop:"2px"}},`${fDay(tt.date)}, ${fDate(tt.date)} · ${fTime(tt.time)}`)
+  );
+  if(cd)hLeft.appendChild(el("p",{style:{fontSize:"11px",color:c.sub,opacity:"0.8",marginTop:"3px"}},`⏱ ${cd}`));
+  const hRight=div("",{display:"flex",alignItems:"center",gap:"6px",flexShrink:"0",marginLeft:"8px"});
+  hRight.appendChild(isFull?el("span",{class:"full-badge"},"Full 🏌️"):el("span",{class:"count-badge",style:{background:c.badge}},`${inList.length}/4`));
+  if(isAdmin){
+    hRight.appendChild(el("button",{style:{background:"none",border:"none",fontSize:"15px",padding:"2px 4px"},onclick:()=>startEdit(tt)},"✏️"));
+    hRight.appendChild(el("button",{style:{background:"none",border:"none",color:"#A32D2D",fontSize:"20px",lineHeight:"1",padding:"2px 4px"},onclick:()=>deleteTT(tt.id)},"×"));
+  }
+  hdr.appendChild(hLeft);hdr.appendChild(hRight);card.appendChild(hdr);
+
+  if(inList.length>0){
+    const arow=div("",{padding:"8px 14px",borderBottom:"0.5px solid rgba(0,0,0,0.08)",display:"flex",alignItems:"center",gap:"4px"});
+    inList.forEach(r=>{const a=avatar(r.name,26);a.style.marginRight="-6px";arow.appendChild(a);});
+    arow.appendChild(el("span",{style:{fontSize:"12px",color:"#6b6b6b",marginLeft:"14px"}},inList.map(r=>r.name).join(", ")));
+    card.appendChild(arow);
+  }
+
+  if(tt.responses.length>0){
+    const rList=div("",{padding:"8px 14px 2px"});
+    tt.responses.forEach(r=>{
+      const row=div("response-row");
+      row.appendChild(avatar(r.name,28));
+      const nm=div("",{flex:"1",minWidth:"0"});
+      nm.appendChild(el("span",{style:{fontSize:"14px"}},r.name));
+      if(isAdmin&&state.phoneBook[r.name.toLowerCase()])nm.appendChild(el("span",{style:{fontSize:"11px",color:"#aaa",marginLeft:"6px"}},state.phoneBook[r.name.toLowerCase()]));
+      row.appendChild(nm);
+      row.appendChild(el("span",{class:r.status==="in"?"badge-in":"badge-out"},r.status==="in"?"✓ In":"✗ Out"));
+      if(isAdmin)row.appendChild(el("button",{style:{background:"none",border:"none",color:"#aaa",fontSize:"16px",padding:"0 2px"},onclick:()=>deletePlayer(tt.id,r.name)},"×"));
+      rList.appendChild(row);
+    });
+    card.appendChild(rList);
+  }
+
+  if(isAdmin&&isReminderNight(tt.date)){
+    const bar=div("reminder-bar");
+    bar.appendChild(el("p",{style:{fontSize:"13px",color:"#854F0B",fontWeight:"500"}},"⏰ Tonight is reminder night!"));
+    if(inNums.length>0)bar.appendChild(el("a",{href:smsLink(inNums,`Hey! Reminder: you're signed up for golf tomorrow at ${fTime(tt.time)} at ${tt.course}. See you on the course! ⛳`),class:"sms-btn"},`📱 Send reminder to ${inNums.length} player${inNums.length!==1?"s":""}`));
+    else bar.appendChild(el("p",{style:{fontSize:"12px",color:"#854F0B",marginTop:"4px"}},"No phone numbers on file yet."));
+    card.appendChild(bar);
+  } else if(isAdmin&&inList.length>0){
+    const footer=div("",{padding:"8px 14px",borderTop:"0.5px solid rgba(0,0,0,0.08)"});
+    if(inNums.length>0)footer.appendChild(el("a",{href:smsLink(inNums,`Hey! Reminder: you're signed up for golf on ${fDate(tt.date)} at ${fTime(tt.time)} at ${tt.course}. See you on the course! ⛳`),class:"sms-btn-soft"},`📱 Send reminder (${inNums.length} with numbers)`));
+    else footer.appendChild(el("p",{style:{fontSize:"12px",color:"#aaa",textAlign:"center"}},"No phone numbers saved yet"));
+    card.appendChild(footer);
+  }
+
+  if(!isAdmin&&state.name.trim()){
+    const footer=div("",{padding:"12px 14px"});
+    if(isFull&&!myRes){
+      footer.appendChild(el("p",{style:{fontSize:"13px",color:"#A32D2D",textAlign:"center"}},"This tee time is full (4/4) 🏌️"));
+    } else {
+      const row=div("btn-row");
+      const inBtn=el("button",{class:"btn-green",style:{flex:"1",opacity:(isFull&&myRes?.status!=="in")?"0.4":"1"},onclick:()=>signup(tt.id,"in")},myRes?.status==="in"?"✓ I'm In":"I'm In");
+      const outBtn=el("button",{class:"btn-red",style:{flex:"1",background:myRes?.status==="out"?"#791F1F":"#E24B4A"},onclick:()=>signup(tt.id,"out")},myRes?.status==="out"?"✗ I'm Out":"I'm Out");
+      if(isFull&&myRes?.status!=="in")inBtn.disabled=true;
+      [inBtn,outBtn].forEach(b=>b.addEventListener("click",function(){this.classList.add("pulse");setTimeout(()=>this.classList.remove("pulse"),400);}));
+      row.appendChild(inBtn);row.appendChild(outBtn);footer.appendChild(row);
+      if(myRes)footer.appendChild(el("p",{style:{fontSize:"12px",color:"#6b6b6b",textAlign:"center",marginTop:"8px"}},`You're ${myRes.status==="in"?"in":"out"} — tap above to change.`));
+    }
+    card.appendChild(footer);
+  }
+  return card;
+}
+
+function makeAddForm(){
+  const card=div("card",{padding:"18px"});
+  card.appendChild(el("p",{style:{fontWeight:"600",fontSize:"15px",marginBottom:"14px"}},state.editId?"Edit tee time":"New tee time"));
+  function field(label,type,key,ph){
+    const w=div("",{marginBottom:"12px"});
+    w.appendChild(el("label",{class:"label"},label));
+    const i=el("input",{type,value:state.draft[key]||"",class:"inp"});
+    if(ph)i.placeholder=ph;
+    i.addEventListener("input",e=>{state.draft[key]=e.target.value;});
+    w.appendChild(i);return w;
+  }
+  card.appendChild(field("Course name","text","course","e.g. Guelph Lakes"));
+  card.appendChild(field("Date","date","date",""));
+  card.appendChild(field("Tee time","time","time",""));
+  const row=div("btn-row",{marginTop:"4px"});
+  row.appendChild(el("button",{class:"btn-outline",style:{flex:"1"},onclick:()=>setState({showForm:false,draft:{course:"Guelph Lakes",date:"",time:""},editId:null})},"Cancel"));
+  row.appendChild(el("button",{class:"btn-green",style:{flex:"1"},onclick:saveTeeTime},state.editId?"Save changes":"Add tee time"));
+  card.appendChild(row);return card;
+}
+
+// ── Actions ───────────────────────────────────────────
+function doShare(){
+  const url=window.location.href;
+  if(navigator.share)navigator.share({title:"Pimpy P's Golf",text:"Sign up for our weekly tee times! ⛳",url});
+  else if(navigator.clipboard){navigator.clipboard.writeText(url);setState({shareMsg:"Link copied! ✓"});setTimeout(()=>setState({shareMsg:""}),2500);}
+}
+
+async function signup(ttId,status){
+  if(!state.name.trim())return;
+  const n=state.name.trim();
+  state.teeTimes=state.teeTimes.map(t=>{
+    if(t.id!==ttId)return t;
+    const rs=[...t.responses];
+    const ex=rs.findIndex(r=>r.name.toLowerCase()===n.toLowerCase());
+    if(ex>=0)rs[ex]={name:n,status};else rs.push({name:n,status});
+    return{...t,responses:rs};
+  });
+  setState({phonePrompt:false});
+  await writeDB();
+}
+
+async function deleteTT(id){
+  state.teeTimes=state.teeTimes.filter(t=>t.id!==id);
+  render();await writeDB();
+}
+
+async function deletePlayer(ttId,name){
+  state.teeTimes=state.teeTimes.map(t=>t.id!==ttId?t:{...t,responses:t.responses.filter(r=>r.name!==name)});
+  render();await writeDB();
+}
+
+function startEdit(tt){setState({showForm:true,editId:tt.id,draft:{course:tt.course,date:tt.date,time:tt.time}});}
+
+async function saveTeeTime(){
+  const{course,date,time}=state.draft;if(!course||!date||!time)return;
+  state.teeTimes=state.editId
+    ?state.teeTimes.map(t=>t.id===state.editId?{...t,course,date,time}:t)
+    :[...state.teeTimes,{id:Date.now(),course,date,time,responses:[]}];
+  setState({showForm:false,draft:{course:"Guelph Lakes",date:"",time:""},editId:null});
+  await writeDB();
+}
+
+function doLogin(){
+  if(state.pinInput===ADMIN_PIN)setState({view:"admin",pinInput:"",pinError:false});
+  else setState({pinError:true});
+}
+
+// ── Render ────────────────────────────────────────────
+function render(){
+  const app=document.getElementById("app");
+  while(app.firstChild)app.removeChild(app.firstChild);
+
+  if(state.loading){
+    const s=div("spinner");s.innerHTML="<div style='font-size:40px;margin-bottom:12px'>⛳</div><div>Loading tee times...</div>";
+    app.appendChild(s);return;
+  }
+
+  if(!state.welcomed){
+    const w=div("welcome");
+    w.appendChild(el("div",{style:{fontSize:"60px",marginBottom:"16px"}},"⛳"));
+    w.appendChild(el("h1",{style:{fontSize:"26px",fontWeight:"700",color:"#1a1a1a",marginBottom:"8px"}},"Pimpy P's Golf"));
+    w.appendChild(el("p",{style:{fontSize:"15px",color:"#6b6b6b",lineHeight:"1.6",marginBottom:"36px"}},"Weekly tee times for the crew. Sign up, see who's in, and never miss a round."));
+    w.appendChild(el("button",{class:"welcome-btn",onclick:()=>{lsSave("golf:w",1);setState({welcomed:true})}},"Let's Play 🏌️"));
+    app.appendChild(w);return;
+  }
+
+  const wrap=div("wrap");
+  wrap.appendChild(makeHeader());
+  if(state.shareMsg)wrap.appendChild(el("p",{class:"share-msg"},state.shareMsg));
+  if(state.syncing)wrap.appendChild(el("p",{class:"sync-bar"},"💾 Saving..."));
+  if(state.error)wrap.appendChild(el("p",{class:"error-bar"},"⚠️ "+state.error));
+
+  if(state.view==="adminLogin"){
+    const card=div("card",{padding:"18px"});
+    card.appendChild(el("p",{style:{fontWeight:"600",fontSize:"15px",marginBottom:"4px"}},"Admin access"));
+    card.appendChild(el("p",{style:{fontSize:"13px",color:"#6b6b6b",marginBottom:"12px"}},"Enter your PIN to manage tee times."));
+    const pi=el("input",{type:"password",placeholder:"PIN",value:state.pinInput,class:"inp",style:{marginBottom:"8px"}});
+    pi.addEventListener("input",e=>{state.pinInput=e.target.value;state.pinError=false;});
+    pi.addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+    card.appendChild(pi);
+    if(state.pinError)card.appendChild(el("p",{style:{fontSize:"13px",color:"#E24B4A",marginBottom:"8px"}},"Incorrect PIN."));
+    const row=div("btn-row",{marginTop:"8px"});
+    row.appendChild(el("button",{class:"btn-outline",style:{flex:"1"},onclick:()=>setState({view:"player",pinInput:"",pinError:false})},"Cancel"));
+    row.appendChild(el("button",{class:"btn-green",style:{flex:"1"},onclick:doLogin},"Enter"));
+    card.appendChild(row);wrap.appendChild(card);app.appendChild(wrap);return;
+  }
+
+  if(state.view==="admin"){
+    const topRow=div("",{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"12px"});
+    topRow.appendChild(el("span",{style:{fontWeight:"600",fontSize:"15px"}},"Manage tee times"));
+    topRow.appendChild(el("button",{style:{padding:"8px 14px",borderRadius:"8px",border:"1px solid rgba(0,0,0,0.18)",background:"transparent",color:"#6b6b6b",fontSize:"14px"},onclick:()=>setState({view:"player",showForm:false})},"← Player view"));
+    wrap.appendChild(topRow);
+    if(Object.keys(state.phoneBook).length){
+      const pb=div("phonebook");
+      pb.appendChild(el("p",{style:{fontSize:"13px",fontWeight:"500",color:"#6b6b6b",marginBottom:"6px"}},`📋 Saved numbers (${Object.keys(state.phoneBook).length})`));
+      Object.entries(state.phoneBook).forEach(([n,p])=>{
+        const row=div("",{display:"flex",justifyContent:"space-between",fontSize:"13px",color:"#6b6b6b",padding:"2px 0"});
+        row.appendChild(el("span",{style:{textTransform:"capitalize"}},n));row.appendChild(el("span",null,p));pb.appendChild(row);
+      });
+      wrap.appendChild(pb);
+    }
+    const cm=colorMap(state.teeTimes);
+    if(!state.teeTimes.length&&!state.showForm)wrap.appendChild(el("p",{style:{textAlign:"center",color:"#6b6b6b",fontSize:"14px",padding:"16px 0"}},"No tee times yet. Add one below!"));
+    state.teeTimes.forEach(tt=>wrap.appendChild(makeTeeTimeCard(tt,cm)));
+    wrap.appendChild(state.showForm?makeAddForm():el("button",{class:"add-btn",onclick:()=>setState({showForm:true,editId:null,draft:{course:"Guelph Lakes",date:"",time:""}})},"+ Add tee time"));
+    app.appendChild(wrap);return;
+  }
+
+  const cm=colorMap(state.teeTimes);
+  const cd=makeCountdown();if(cd)wrap.appendChild(cd);
+  const wi=makeWhoIsIn();if(wi)wrap.appendChild(wi);
+  wrap.appendChild(makeNameCard());
+  if(!state.teeTimes.length){
+    const empty=div("empty");
+    empty.appendChild(el("div",{style:{fontSize:"40px",marginBottom:"10px"}},"🏌️"));
+    empty.appendChild(el("p",{style:{fontWeight:"500",marginBottom:"4px"}},"No tee times yet!"));
+    empty.appendChild(el("p",{style:{fontSize:"13px"}},"Check back soon — Pimpy P will post this week's times."));
+    wrap.appendChild(empty);
+  } else {
+    state.teeTimes.forEach(tt=>wrap.appendChild(makeTeeTimeCard(tt,cm)));
+  }
+  wrap.appendChild(el("button",{class:"admin-link",onclick:()=>setState({view:"adminLogin"})},"Admin"));
+  app.appendChild(wrap);
+}
+
+// ── Boot ──────────────────────────────────────────────
+setInterval(()=>{if(!state.loading&&state.view==="player")loadDB();},30000);
+loadDB();
+</script>
+</body>
+</html>
